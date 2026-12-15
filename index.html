@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مجلس المستشارين | KO Pixel — قيّم مشروعك مجانًا</title>
-<meta name="description" content="أداة KO Pixel المجانية لتقييم مشروعك: نتيجة مبدئية فورية ورأي مستشارين، والتقرير الكامل بيوصلك PDF على واتساب.">
+<meta name="description" content="تخيّل مشروعك قدام مجلس مستشارين بعقليات مارك زوكربيرج وجيف بيزوس ووارن بافيت وبيل جيتس. اكتب تفاصيل مشروعك وشوف نتيجتك المبدئية ورأي زوكربيرج فورًا، والتقرير الكامل بيوصلك PDF على واتساب.">
 <style>
   :root{
     --purple:#2a0a4a; --purple2:#4b1478; --pink:#e91e8c; --orange:#f59e0b;
@@ -23,6 +23,10 @@
   .hero{display:grid;gap:20px;padding:8px 0 34px;align-items:center}
   .hero h1{font-size:2rem;line-height:1.35;margin:.2em 0}
   .hero p{margin:.4em 0;font-size:1.02rem}
+  .verdicts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+  .verdicts span{border:1.5px solid rgba(255,255,255,.55);border-radius:99px;padding:5px 14px;font-weight:800;font-size:.92rem;background:rgba(255,255,255,.1)}
+  .verdicts span.hot{background:linear-gradient(135deg,var(--pink),var(--orange));border-color:transparent}
+  .share{display:block;text-align:center;margin-top:12px;font-weight:800;color:var(--purple2)}
   .hero .free{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:12px 16px;font-weight:700}
   .hero img{width:100%;border-radius:var(--radius);box-shadow:0 18px 40px rgba(0,0,0,.35);display:block}
   .steps{display:grid;gap:12px;margin:-22px 0 26px}
@@ -95,9 +99,12 @@
     </div>
     <div class="hero">
       <div>
-        <h1>مجلس المستشارين</h1>
-        <p>عندك مشروع أو فكرة؟ اعرضها على مجلس مستشارين افتراضي، وخد نتيجة مبدئية فورية: درجة، وقرار مبدئي، وأهم نقطة قوة وأكبر خطر، ورأي مستشارين اتنين.</p>
-        <p class="free">التقييم المبدئي مجاني، والتقرير الكامل بيوصلك PDF على واتساب.</p>
+        <h1>تخيّل مشروعك قدام مارك زوكربيرج وجيف بيزوس ووارن بافيت…</h1>
+        <p>مجلس المستشارين من KO Pixel بيحاكي عقليات 11 اسم كبير: أليكس هورموزي، جاري في، مارك زوكربيرج، جينو ويكمان، تشارلي مونجر، دان مارتل، جيف بيزوس، وارن بافيت، راي داليو، بيل جيتس، وروبرت كيوساكي.</p>
+        <p>اكتب تفاصيل مشروعك، وهتشوف فورًا نتيجتك المبدئية ورأي <b>مارك زوكربيرج</b> ومستشار تاني من المجلس… وباقي الآراء و<b>دراسة السوق الحقيقية</b> والتوصيات والخطة في التقرير الكامل.</p>
+        <p class="free">التقييم المبدئي مجاني ومحاكاة سريعة بأسلوب المستشارين. أما التقرير الكامل اللي بيوصلك PDF على واتساب ففيه دراسة سوق حقيقية مبنية على بحث ومصادر، مع آراء المجلس كاملة.</p>
+        <p><b>المجلس هيحكم على مشروعك بواحد من أربعة… يا ترى أنهي؟</b></p>
+        <div class="verdicts" aria-label="أحكام المجلس المحتملة"><span class="hot">انطلق 🚀</span><span>انطلق بحذر</span><span>عدّل قبل ما تصرف</span><span>قف وراجع الأساسيات</span></div>
       </div>
       <img src="board.jpg" alt="مجلس المستشارين: أحد عشر مستشارًا حول طاولة ومشروعك في المنتصف">
     </div>
@@ -107,8 +114,8 @@
 <main class="wrap">
   <div class="steps" aria-label="خطوات التقييم">
     <div class="step"><span class="n">1</span><b>املى بيانات مشروعك</b><br>كل ما كانت إجاباتك أوضح وأدق، كانت النتيجة أفيد.</div>
-    <div class="step"><span class="n">2</span><b>شوف النتيجة المبدئية فورًا</b><br>درجة وقرار ورأي مستشارين اتنين على طول.</div>
-    <div class="step"><span class="n">3</span><b>استلم التقرير الكامل واتساب</b><br>آراء الـ11 مستشار والتوصيات وخطة 30/60/90 في PDF.</div>
+    <div class="step"><span class="n">2</span><b>شوف النتيجة المبدئية فورًا</b><br>درجة وقرار، ورأي مارك زوكربيرج ومستشار تاني على طول.</div>
+    <div class="step"><span class="n">3</span><b>استلم التقرير الكامل واتساب</b><br>دراسة سوق حقيقية بمصادر، وآراء الـ11 مستشار، والتوصيات وخطة 30/60/90 في PDF.</div>
   </div>
 
   <form id="projectForm" novalidate>
@@ -220,14 +227,18 @@
       <div class="note risk"><b>أكبر خطر محتاج انتباه</b><p id="biggestRisk"></p></div>
     </div>
 
-    <h3>رأي مستشارين من المجلس</h3>
+    <h3>أول رأيين من المجلس… والباقي في التقرير الكامل</h3>
     <div class="two" id="advisors"></div>
 
     <h3>اللي لسه مقفول في تقريرك الكامل</h3>
     <div class="two">
       <div class="locked">
         <div class="blur" aria-hidden="true">آراء باقي المستشارين الأحد عشر بالتفصيل، كل واحد من زاويته: العرض، الانتباه، النمو، المخاطر، العميل، الخندق، والتدفق النقدي، مع درجة وحكم وسؤال حاسم لكل مستشار.</div>
-        <div class="lock"><b>آراء الـ11 مستشار كاملة</b><span>توصلك في التقرير على واتساب</span></div>
+        <div class="lock"><b>آراء باقي المجلس كاملة</b><span>هورموزي ومونجر وبافيت وداليو وجيتس وغيرهم… توصلك في التقرير على واتساب</span></div>
+      </div>
+      <div class="locked">
+        <div class="blur" aria-hidden="true">دراسة سوق حقيقية: حجم الطلب واتجاهاته، المنافسون المباشرون وأسعارهم وعروضهم، قنوات الوصول للعميل، والمخاطر والفرص، كل معلومة بمصدرها وتاريخها.</div>
+        <div class="lock"><b>دراسة السوق الحقيقية</b><span>منافسون وأسعار وطلب ومصادر… توصلك في التقرير على واتساب</span></div>
       </div>
       <div class="locked">
         <div class="blur" aria-hidden="true">توصيات لجنة التحكيم مرتبة بالأولوية ونسبة الاتفاق عليها، وخطة تنفيذ عملية على 30 و60 و90 يوم بمهام واضحة ومسؤوليات ومؤشرات متابعة.</div>
@@ -240,8 +251,9 @@
     <a class="wa" id="waButton" href="#" target="_blank" rel="noopener">ابعت رسالة واتساب واستلم التقرير الكامل</a>
     <p class="privacy">بياناتك هتكون في رسالة الواتساب اللي هتأكد إرسالها بنفسك، وهنستخدمها لإعداد تقريرك والتواصل معاك.</p>
     <button type="button" class="ghost" id="resetBtn">تقييم مشروع تاني</button>
+    <a class="share" id="shareLink" href="#" target="_blank" rel="noopener">ابعت التحدي لصاحب مشروع تعرفه على واتساب ↗</a>
 
-    <p class="disclaimer">تنبيه: النتائج محاكاة افتراضية بأسلوب مستشارين، وليست آراء حقيقية للأشخاص ولا دراسة سوق. النتيجة المبدئية مبنية على البيانات اللي كتبتها، والتقرير الكامل إرشادي لمساعدتك على التفكير واتخاذ القرار.</p>
+    <p class="disclaimer">تنبيه: النتيجة المبدئية وآراء المستشارين محاكاة افتراضية بأسلوبهم، وليست آراء حقيقية للأشخاص. أما دراسة السوق في التقرير الكامل فمبنية على بحث في مصادر حقيقية مذكورة بتاريخها داخل التقرير، والتقرير كله إرشادي لمساعدتك على التفكير واتخاذ القرار.</p>
   </section>
 
   <footer>KO Pixel — وكالة تسويق وحلول تكنولوجية، القاهرة</footer>
@@ -342,7 +354,7 @@ var ADVISORS = {
   revenue:{name:"أسلوب روبرت كيوساكي", lens:"التدفق النقدي والأصول",
     strong:function(d){ return "طريقة ربحك «" + snippet(d.revenueModel, 90) + "» بتقول إن المشروع ممكن يبقى أصل بيحط فلوس في جيبك. راقب الكاش الحقيقي كل شهر، مش المبيعات على الورق بس."; },
     weak:function(d){ return "اسأل نفسك: المشروع ده هيحط فلوس في جيبك كل شهر ولا هيسحب منها؟ «" + snippet(d.revenueModel, 80) + "» محتاجة أرقام: سعر، تكلفة، وهامش واضح قبل ما تبدأ تصرف."; }},
-  readiness:{name:"أسلوب جينو ويكمان", lens:"نظام التنفيذ والمسؤوليات",
+  readiness:{name:"أسلوب بيل جيتس", lens:"المنصة والتقنية والتنفيذ طويل المدى",
     strong:function(d){ return "جاهزيتك للتنفيذ نقطة قوة. حط مؤشرات أسبوعية بسيطة واجتماع متابعة قصير، وخلي كل مهمة ليها صاحب واحد مسؤول عنها بالاسم."; },
     weak:function(d){ return "الفكرة من غير نظام تنفيذ هتفضل فكرة. حدد مين مسؤول عن إيه، وإيه أول خطوة في أول 30 يوم، وبأنهي ميزانية بالظبط. الوضوح ده هو الفرق بين مشروع وحديث قهوة."; }}
 };
@@ -350,6 +362,17 @@ var ADVISORS = {
 function advisorOpinion(dim, d, isStrong){
   var a = ADVISORS[dim.key];
   return {name:a.name, lens:a.lens, text:(isStrong ? a.strong(d) : a.weak(d))};
+}
+
+
+function zuckerbergOpinion(d, result){
+  var text;
+  if(result.overall >= 58){
+    text = "مشروع «" + d.projectName + "» عنده أساس يتبني عليه. سؤالي الوحيد: إزاي كل عميل جديد يجيب اللي بعده؟ لو بنيت حلقة نمو واضحة في قطاع " + d.sector + " وجرّبت بسرعة وقست كل أسبوع، النمو هيبقى أسرع مما تتخيل. اتحرك بسرعة، بس قيس قبل ما توسّع.";
+  } else {
+    text = "قبل ما تفكر في النمو، اكسب شريحة صغيرة واحدة الأول. عميلك «" + snippet(d.targetCustomer, 80) + "» محتاج تحديد أحدّ، وعرض يخليه يرجع ويجيب غيره. ابدأ صغير، جرّب بسرعة، ولو الحلقة اشتغلت وسّعها.";
+  }
+  return {name:"أسلوب مارك زوكربيرج", lens:"السرعة والنمو وتأثير الشبكة", text:text};
 }
 
 function makeReportCode(){
@@ -383,7 +406,7 @@ function buildWhatsAppMessage(d, result, code){
     "الفريق: " + (d.team || "غير مذكور"),
     "أكبر تحدٍ أو سؤال: " + (d.biggestQuestion || "غير مذكور"),
     "",
-    "من فضلكم ابعتولي التقرير الكامل PDF: آراء الـ11 مستشار، وتوصيات لجنة التحكيم، وخطة 30/60/90."
+    "من فضلكم ابعتولي التقرير الكامل PDF: دراسة السوق الحقيقية بالمصادر، وآراء الـ11 مستشار، وتوصيات لجنة التحكيم، وخطة 30/60/90."
   ];
   return lines.join("\n");
 }
@@ -424,7 +447,7 @@ function renderResult(d, result, code){
   }).join("");
   document.getElementById("strongest").textContent = DIM_TEXT[result.strongest.key].strong;
   document.getElementById("biggestRisk").textContent = DIM_TEXT[result.weakest.key].risk;
-  var opinions = [advisorOpinion(result.strongest, d, true), advisorOpinion(result.weakest, d, false)];
+  var opinions = [zuckerbergOpinion(d, result), advisorOpinion(result.weakest, d, false)];
   document.getElementById("advisors").innerHTML = opinions.map(function(o){
     return '<article class="advisor"><div class="who">' + o.name + '</div><div class="lens">' + o.lens + '</div><p></p></article>';
   }).join("");
@@ -433,6 +456,8 @@ function renderResult(d, result, code){
   document.getElementById("reportCode").textContent = code;
   var msg = buildWhatsAppMessage(d, result, code);
   document.getElementById("waButton").href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
+  var shareText = "مشروعي خد " + result.overall + "/100 قدام مجلس المستشارين، والحكم كان: " + v.title + ". جرّب مشروعك إنت كمان قدام زوكربيرج وبيزوس وبافيت: " + window.location.href.split("#")[0];
+  document.getElementById("shareLink").href = "https://wa.me/?text=" + encodeURIComponent(shareText);
   var box = document.getElementById("result");
   box.style.display = "block";
   box.scrollIntoView({behavior:"smooth", block:"start"});
