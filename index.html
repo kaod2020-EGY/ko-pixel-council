@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مجلس المستشارين | KO Pixel — قيّم مشروعك مجانًا</title>
+<meta name="description" content="أداة KO Pixel المجانية لتقييم مشروعك: نتيجة مبدئية فورية ورأي مستشارين، والتقرير الكامل بيوصلك PDF على واتساب.">
+<style>
+  :root{
+    --purple:#2a0a4a; --purple2:#4b1478; --pink:#e91e8c; --orange:#f59e0b;
+    --ink:#241433; --muted:#6b5b7d; --bg:#faf7fc; --card:#ffffff; --line:#e9def2;
+    --good:#12805c; --warn:#b45309; --bad:#b42318; --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+  .wrap{max-width:980px;margin:0 auto;padding:0 16px 64px}
+  header.top{background:linear-gradient(135deg,var(--purple),var(--purple2) 55%,var(--pink));color:#fff}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+  .logo{font-weight:900;font-size:1.35rem;letter-spacing:.5px}
+  .logo span{color:var(--orange)}
+  .tagline{font-size:.85rem;opacity:.92}
+  .hero{display:grid;gap:20px;padding:8px 0 34px;align-items:center}
+  .hero h1{font-size:2rem;line-height:1.35;margin:.2em 0}
+  .hero p{margin:.4em 0;font-size:1.02rem}
+  .hero .free{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:12px 16px;font-weight:700}
+  .hero img{width:100%;border-radius:var(--radius);box-shadow:0 18px 40px rgba(0,0,0,.35);display:block}
+  .steps{display:grid;gap:12px;margin:-22px 0 26px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:0 8px 24px rgba(42,10,74,.07)}
+  .step b{color:var(--purple2)}
+  .step .n{display:inline-flex;width:30px;height:30px;border-radius:50%;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--pink),var(--orange));color:#fff;font-weight:900;margin-inline-end:8px}
+  section.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 18px;margin:18px 0;box-shadow:0 8px 24px rgba(42,10,74,.05)}
+  h2{margin:.1em 0 .5em;font-size:1.35rem;color:var(--purple)}
+  h3{margin:1.1em 0 .4em;color:var(--purple2);font-size:1.05rem}
+  .hint{color:var(--muted);font-size:.92rem;margin:.2em 0 1em}
+  .grid{display:grid;gap:14px}
+  label{font-weight:700;display:block;margin-bottom:5px}
+  .req{color:var(--pink)}
+  input,select,textarea{width:100%;font:inherit;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+  textarea{min-height:86px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:3px solid rgba(233,30,140,.25);border-color:var(--pink)}
+  .field .err{display:none;color:var(--bad);font-size:.85rem;font-weight:700;margin-top:4px}
+  .field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--bad)}
+  .field.invalid .err{display:block}
+  button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:14px 22px;font-weight:900}
+  .cta{background:linear-gradient(135deg,var(--pink),var(--orange));color:#fff;font-size:1.08rem;width:100%;box-shadow:0 12px 26px rgba(233,30,140,.3)}
+  .cta:hover{filter:brightness(1.06)}
+  .ghost{background:#fff;border:1.5px solid var(--line);color:var(--purple2)}
+  #result{display:none}
+  .scorebox{display:grid;gap:16px;align-items:center;text-align:center}
+  .score{width:150px;height:150px;margin:0 auto;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;background:conic-gradient(var(--pink) calc(var(--p)*1%),#e9def2 0)}
+  .score .inner{width:122px;height:122px;border-radius:50%;background:var(--purple);display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .score .num{font-size:2.3rem;font-weight:900;line-height:1}
+  .score .of{font-size:.8rem;opacity:.85}
+  .verdict{font-size:1.3rem;font-weight:900;color:var(--purple)}
+  .audience{background:#fdf2f8;border:1px solid #fbcfe8;border-radius:14px;padding:12px 16px;font-weight:700}
+  .dims{display:grid;gap:10px;margin:16px 0}
+  .dim{display:grid;grid-template-columns:130px 1fr 44px;gap:10px;align-items:center;font-size:.93rem;font-weight:700}
+  .bar{height:12px;background:#efe7f7;border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--purple2),var(--pink),var(--orange));border-radius:99px}
+  .two{display:grid;gap:14px}
+  .note{border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+  .note.good{background:#ecfdf5;border-color:#a7f3d0}
+  .note.risk{background:#fffbeb;border-color:#fde68a}
+  .advisor{border:1.5px solid var(--line);border-top:5px solid var(--pink);border-radius:14px;padding:16px;background:#fff}
+  .advisor .who{font-weight:900;color:var(--purple)}
+  .advisor .lens{color:var(--muted);font-size:.88rem;font-weight:700}
+  .advisor p{margin:.5em 0 0}
+  .locked{position:relative;border:1.5px dashed #d8c6ec;border-radius:14px;padding:18px;background:#fbf8fe;overflow:hidden}
+  .locked .blur{filter:blur(5px);user-select:none;color:#8b76a3}
+  .locked .lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:14px;background:rgba(250,247,252,.45)}
+  .locked .lock b{color:var(--purple);font-size:1.05rem}
+  .wa{display:block;text-align:center;text-decoration:none;background:#1faa55;color:#fff;font-weight:900;font-size:1.1rem;border-radius:14px;padding:16px 20px;box-shadow:0 12px 26px rgba(31,170,85,.3)}
+  .wa:hover{filter:brightness(1.06)}
+  .privacy{font-size:.88rem;color:var(--muted);text-align:center}
+  .code{font-weight:900;color:var(--purple2);direction:ltr;unicode-bidi:embed}
+  .disclaimer{font-size:.86rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:22px}
+  footer{text-align:center;color:var(--muted);font-size:.9rem;padding:10px 0 0}
+  @media(min-width:760px){
+    .hero{grid-template-columns:1.1fr .9fr}
+    .hero h1{font-size:2.5rem}
+    .steps{grid-template-columns:repeat(3,1fr)}
+    .grid.two-col{grid-template-columns:1fr 1fr}
+    .two{grid-template-columns:1fr 1fr}
+    .scorebox{grid-template-columns:170px 1fr;text-align:start}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="logo">KO <span>Pixel</span></div>
+      <div class="tagline">وكالة تسويق وحلول تكنولوجية — القاهرة</div>
+    </div>
+    <div class="hero">
+      <div>
+        <h1>مجلس المستشارين</h1>
+        <p>عندك مشروع أو فكرة؟ اعرضها على مجلس مستشارين افتراضي، وخد نتيجة مبدئية فورية: درجة، وقرار مبدئي، وأهم نقطة قوة وأكبر خطر، ورأي مستشارين اتنين.</p>
+        <p class="free">التقييم المبدئي مجاني، والتقرير الكامل بيوصلك PDF على واتساب.</p>
+      </div>
+      <img src="board.jpg" alt="مجلس المستشارين: أحد عشر مستشارًا حول طاولة ومشروعك في المنتصف">
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="steps" aria-label="خطوات التقييم">
+    <div class="step"><span class="n">1</span><b>املى بيانات مشروعك</b><br>كل ما كانت إجاباتك أوضح وأدق، كانت النتيجة أفيد.</div>
+    <div class="step"><span class="n">2</span><b>شوف النتيجة المبدئية فورًا</b><br>درجة وقرار ورأي مستشارين اتنين على طول.</div>
+    <div class="step"><span class="n">3</span><b>استلم التقرير الكامل واتساب</b><br>آراء الـ11 مستشار والتوصيات وخطة 30/60/90 في PDF.</div>
+  </div>
+
+  <form id="projectForm" novalidate>
+    <section class="card" aria-labelledby="h-about">
+      <h2 id="h-about">عنك وعن المشروع</h2>
+      <div class="grid two-col">
+        <div class="field">
+          <label for="senderName">اسمك <span class="req">*</span></label>
+          <input id="senderName" name="senderName" type="text" autocomplete="name" maxlength="80" required>
+          <div class="err">اكتب اسمك عشان نعرف نتواصل معاك.</div>
+        </div>
+        <div class="field">
+          <label for="projectName">اسم المشروع <span class="req">*</span></label>
+          <input id="projectName" name="projectName" type="text" maxlength="120" required>
+          <div class="err">اكتب اسم المشروع أو اسم مبدئي للفكرة.</div>
+        </div>
+        <div class="field">
+          <label for="sector">القطاع <span class="req">*</span></label>
+          <input id="sector" name="sector" type="text" maxlength="80" placeholder="مثال: مطاعم، تعليم، تجارة إلكترونية، خدمات…" required>
+          <div class="err">اكتب القطاع اللي المشروع بيشتغل فيه.</div>
+        </div>
+        <div class="field">
+          <label for="stage">مرحلة المشروع <span class="req">*</span></label>
+          <select id="stage" name="stage" required>
+            <option value="">اختر المرحلة…</option>
+            <option value="idea">فكرة</option>
+            <option value="building">قيد التنفيذ</option>
+            <option value="running">شغال</option>
+            <option value="expanding">بيتوسع</option>
+          </select>
+          <div class="err">اختر مرحلة المشروع الحالية.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="h-idea">
+      <h2 id="h-idea">الفكرة والعميل</h2>
+      <p class="hint">اكتب بجمل واضحة ومحددة. الأرقام والأمثلة بتفرق جدًا في جودة التقييم.</p>
+      <div class="grid">
+        <div class="field">
+          <label for="description">وصف الفكرة <span class="req">*</span></label>
+          <textarea id="description" name="description" maxlength="700" placeholder="المشروع بيقدم إيه بالظبط؟ وبيشتغل إزاي؟" required></textarea>
+          <div class="err">اوصف الفكرة في سطرين على الأقل.</div>
+        </div>
+        <div class="field">
+          <label for="targetCustomer">العميل المستهدف <span class="req">*</span></label>
+          <textarea id="targetCustomer" name="targetCustomer" maxlength="350" placeholder="مين بالظبط اللي هيشتري؟ سنّه، مكانه، شغلته، أو صفته المميزة؟" required></textarea>
+          <div class="err">حدد العميل المستهدف.</div>
+        </div>
+        <div class="field">
+          <label for="problem">المشكلة اللي بيحلها <span class="req">*</span></label>
+          <textarea id="problem" name="problem" maxlength="400" placeholder="إيه الوجع أو الاحتياج اللي العميل بيعاني منه دلوقتي؟" required></textarea>
+          <div class="err">اكتب المشكلة اللي المشروع بيحلها.</div>
+        </div>
+        <div class="field">
+          <label for="differentiation">التميز عن المنافسين <span class="req">*</span></label>
+          <textarea id="differentiation" name="differentiation" maxlength="350" placeholder="ليه العميل يختارك إنت مش غيرك؟ إيه اللي عندك ومش عند المنافسين؟" required></textarea>
+          <div class="err">اكتب نقطة تميز واحدة على الأقل.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="h-money">
+      <h2 id="h-money">الربح والتنفيذ</h2>
+      <div class="grid">
+        <div class="field">
+          <label for="revenueModel">طريقة الربح والتسعير <span class="req">*</span></label>
+          <textarea id="revenueModel" name="revenueModel" maxlength="300" placeholder="هتكسب منين؟ وسعر الخدمة أو المنتج في حدود كام؟" required></textarea>
+          <div class="err">اشرح طريقة الربح ولو بسعر تقريبي.</div>
+        </div>
+        <div class="grid two-col">
+          <div class="field">
+            <label for="budget">الميزانية المتاحة</label>
+            <input id="budget" name="budget" type="text" maxlength="120" placeholder="مثال: ٥٠ ألف جنيه للبداية">
+          </div>
+          <div class="field">
+            <label for="team">الفريق</label>
+            <input id="team" name="team" type="text" maxlength="250" placeholder="مين معاك؟ ولا شغال لوحدك؟">
+          </div>
+        </div>
+        <div class="field">
+          <label for="biggestQuestion">أكبر تحدٍ أو سؤال عندك</label>
+          <textarea id="biggestQuestion" name="biggestQuestion" maxlength="300" placeholder="إيه أكتر حاجة قلقاك أو عايز المجلس يجاوبك عليها؟"></textarea>
+        </div>
+      </div>
+      <p class="hint">مسودة إجاباتك بتتحفظ على جهازك تلقائيًا، فلو الصفحة اتحدثت مش هتضيع.</p>
+      <button type="submit" class="cta">اعرض مشروعي على المجلس</button>
+    </section>
+  </form>
+
+  <section class="card" id="result" aria-live="polite" aria-labelledby="h-result">
+    <h2 id="h-result">النتيجة المبدئية</h2>
+    <p class="hint">دي قراءة أولية سريعة مبنية على إجاباتك. الحكم الكامل والتفاصيل في التقرير اللي بيوصلك واتساب.</p>
+    <div class="scorebox">
+      <div class="score" id="scoreCircle" style="--p:0">
+        <div class="inner"><div class="num" id="scoreNum">–</div><div class="of">من 100</div></div>
+      </div>
+      <div>
+        <div class="verdict" id="verdict"></div>
+        <p id="verdictWhy"></p>
+        <div class="audience" id="audience"></div>
+      </div>
+    </div>
+
+    <div class="dims" id="dims" aria-label="درجات أبعاد التقييم المبدئي"></div>
+
+    <div class="two">
+      <div class="note good"><b>أقوى نقطة عندك</b><p id="strongest"></p></div>
+      <div class="note risk"><b>أكبر خطر محتاج انتباه</b><p id="biggestRisk"></p></div>
+    </div>
+
+    <h3>رأي مستشارين من المجلس</h3>
+    <div class="two" id="advisors"></div>
+
+    <h3>اللي لسه مقفول في تقريرك الكامل</h3>
+    <div class="two">
+      <div class="locked">
+        <div class="blur" aria-hidden="true">آراء باقي المستشارين الأحد عشر بالتفصيل، كل واحد من زاويته: العرض، الانتباه، النمو، المخاطر، العميل، الخندق، والتدفق النقدي، مع درجة وحكم وسؤال حاسم لكل مستشار.</div>
+        <div class="lock"><b>آراء الـ11 مستشار كاملة</b><span>توصلك في التقرير على واتساب</span></div>
+      </div>
+      <div class="locked">
+        <div class="blur" aria-hidden="true">توصيات لجنة التحكيم مرتبة بالأولوية ونسبة الاتفاق عليها، وخطة تنفيذ عملية على 30 و60 و90 يوم بمهام واضحة ومسؤوليات ومؤشرات متابعة.</div>
+        <div class="lock"><b>التوصيات وخطة 30/60/90</b><span>توصلك في التقرير على واتساب</span></div>
+      </div>
+    </div>
+
+    <h3>استلم تقريرك الكامل PDF على واتساب</h3>
+    <p>كود تقريرك: <span class="code" id="reportCode"></span></p>
+    <a class="wa" id="waButton" href="#" target="_blank" rel="noopener">ابعت رسالة واتساب واستلم التقرير الكامل</a>
+    <p class="privacy">بياناتك هتكون في رسالة الواتساب اللي هتأكد إرسالها بنفسك، وهنستخدمها لإعداد تقريرك والتواصل معاك.</p>
+    <button type="button" class="ghost" id="resetBtn">تقييم مشروع تاني</button>
+
+    <p class="disclaimer">تنبيه: النتائج محاكاة افتراضية بأسلوب مستشارين، وليست آراء حقيقية للأشخاص ولا دراسة سوق. النتيجة المبدئية مبنية على البيانات اللي كتبتها، والتقرير الكامل إرشادي لمساعدتك على التفكير واتخاذ القرار.</p>
+  </section>
+
+  <footer>KO Pixel — وكالة تسويق وحلول تكنولوجية، القاهرة</footer>
+</main>
+
+<script>
+"use strict";
+var WHATSAPP_NUMBER = "201101032104";
+var FIELD_IDS = ["senderName","projectName","sector","stage","description","targetCustomer","problem","differentiation","revenueModel","budget","team","biggestQuestion"];
+var REQUIRED_IDS = ["senderName","projectName","sector","stage","description","targetCustomer","problem","differentiation","revenueModel"];
+var STAGE_LABELS = {idea:"فكرة", building:"قيد التنفيذ", running:"شغال", expanding:"بيتوسع"};
+var STAGE_POINTS = {idea:35, building:60, running:82, expanding:92};
+
+function clamp(n, lo, hi){ return Math.max(lo, Math.min(hi, n)); }
+function clean(s){ return String(s == null ? "" : s).trim(); }
+function hasNumber(s){ return /[0-9٠-٩]/.test(s); }
+function wordCount(s){ var w = clean(s).split(/\s+/).filter(Boolean); return w.length; }
+
+/* Specificity signal: length + numbers + concrete words. Deterministic, no network. */
+function specificity(text, goodWords){
+  var t = clean(text);
+  if(!t) return 0;
+  var score = 18;
+  var len = t.length;
+  if(len >= 40) score += 18;
+  if(len >= 100) score += 18;
+  if(len >= 220) score += 14;
+  if(wordCount(t) >= 18) score += 10;
+  if(hasNumber(t)) score += 14;
+  var hits = 0;
+  (goodWords || []).forEach(function(w){ if(t.indexOf(w) !== -1) hits++; });
+  score += Math.min(16, hits * 6);
+  return clamp(score, 5, 97);
+}
+
+function scoreProject(d){
+  var clarity = Math.round(0.55 * specificity(d.description, ["لأن","عشان","من خلال","عن طريق","مثال"]) +
+                           0.45 * specificity(d.problem, ["بيعاني","مشكلة","صعب","وقت","فلوس","خسارة"]));
+  var customer = Math.round(0.6 * specificity(d.targetCustomer, ["سن","سنة","أصحاب","أمهات","شباب","شركات","محلات","في"]) +
+                            0.4 * specificity(d.problem, ["بيعاني","احتياج","يدور","مش لاقي"]));
+  var differentiation = Math.round(specificity(d.differentiation, ["أسرع","أرخص","جودة","خدمة","ضمان","متخصص","حصري","أول","بدون"]));
+  var revenue = Math.round(specificity(d.revenueModel, ["اشتراك","عمولة","بيع","شهري","جنيه","سعر","باقة","هامش"]));
+  var readinessParts = [STAGE_POINTS[d.stage] || 30];
+  readinessParts.push(d.budget ? (hasNumber(d.budget) ? 85 : 62) : 30);
+  readinessParts.push(d.team ? specificity(d.team, ["معايا","فريق","شريك","موظف","مصمم","مسوق"]) : 32);
+  var readiness = Math.round(readinessParts.reduce(function(a,b){return a+b;},0) / readinessParts.length);
+
+  var dims = [
+    {key:"clarity", label:"وضوح الفكرة", value:clarity},
+    {key:"customer", label:"فهم العميل", value:customer},
+    {key:"differentiation", label:"التميز", value:differentiation},
+    {key:"revenue", label:"نموذج الربح", value:revenue},
+    {key:"readiness", label:"الجاهزية للتنفيذ", value:readiness}
+  ];
+  var weights = {clarity:.22, customer:.22, differentiation:.2, revenue:.2, readiness:.16};
+  var overall = Math.round(dims.reduce(function(sum, dim){ return sum + dim.value * weights[dim.key]; }, 0));
+  var sorted = dims.slice().sort(function(a,b){ return b.value - a.value; });
+  var audience = clamp(Math.round(overall * 0.55 + customer * 0.25 + differentiation * 0.2), 3, 96);
+  return {overall:overall, dims:dims, strongest:sorted[0], weakest:sorted[sorted.length-1], audience:audience};
+}
+
+function verdictFor(score){
+  if(score >= 75) return {title:"انطلق — الأساس قوي", why:"إجاباتك واضحة ومحددة في أغلب الجوانب. التقرير الكامل هيحول الأساس ده لخطة تنفيذ ويراجع المخاطر اللي ممكن تعطلك."};
+  if(score >= 58) return {title:"انطلق بحذر — واعد بس محتاج إصلاحات", why:"فيه أساس حقيقي، لكن فيه ثغرات واضحة لو اتسابت هتكلفك وقت وفلوس. التقرير الكامل هيرتب لك الإصلاحات بالأولوية."};
+  if(score >= 42) return {title:"عدّل قبل ما تصرف — الفكرة محتاجة شغل", why:"الفكرة ممكنة، لكن وضوح العميل أو التميز أو الربح لسه ضعيف. التقرير الكامل هيقولك تعدل إيه بالظبط قبل أي صرف كبير."};
+  return {title:"قف وراجع الأساسيات — لسه بدري", why:"الإجابات الحالية مش كفاية للحكم بثقة، وده نفسه مؤشر مهم. التقرير الكامل هيساعدك تعيد بناء الفكرة والعميل والعرض من الأول."};
+}
+
+function snippet(text, max){
+  var t = clean(text).replace(/\s+/g, " ");
+  if(t.length <= max) return t;
+  return t.slice(0, max).trim() + "…";
+}
+
+var DIM_TEXT = {
+  clarity:{strong:"وصفك للفكرة والمشكلة واضح ومحدد، وده بيخلي أي حد يفهم بسرعة إنت بتعمل إيه وليه.",
+           risk:"وصف الفكرة أو المشكلة لسه عام. لو العميل ما فهمش في ثواني إنت بتحل إيه، مش هيكمل معاك."},
+  customer:{strong:"إنت محدد عميلك المستهدف بشكل يساعدك توصله وتكلمه بلغته.",
+            risk:"العميل المستهدف لسه واسع أو غامض. «كل الناس» مش عميل، والتسويق من غير عميل محدد بيحرق الميزانية."},
+  differentiation:{strong:"عندك نقطة تميز مفهومة تقدر تبني عليها رسالتك التسويقية.",
+                   risk:"التميز عن المنافسين مش واضح كفاية. لو العميل شافك زي غيرك، هيختار الأرخص أو الأشهر."},
+  revenue:{strong:"طريقة الربح والتسعير عندك مفهومة وقابلة للقياس من البداية.",
+           risk:"طريقة الربح أو التسعير محتاجة أرقام أوضح. مشروع من غير حسابات ربح من الأول بيكتشف الخسارة متأخر."},
+  readiness:{strong:"مرحلتك الحالية ومواردك بيقولوا إنك قريب من التنفيذ الفعلي مش مجرد كلام.",
+             risk:"الجاهزية للتنفيذ هي الحلقة الأضعف: الميزانية أو الفريق أو مرحلة المشروع محتاجة خطة واقعية قبل الانطلاق."}
+};
+
+var ADVISORS = {
+  clarity:{name:"أسلوب جيف بيزوس", lens:"هوس العميل ووضوح الفكرة",
+    strong:function(d){ return "ابدأ من العميل وارجع لورا: وصفك لمشروع «" + d.projectName + "» واضح، ودي بداية صح. الخطوة الجاية إنك تخلي تجربة العميل الأولى بسيطة لدرجة إنها تتشرح في جملة واحدة."; },
+    weak:function(d){ return "قبل أي حاجة، اكتب في جملة واحدة: عميل «" + d.projectName + "» بيصحى الصبح عنده مشكلة إيه، وإنت بتحلها إزاي؟ وصفك الحالي «" + snippet(d.description, 90) + "» محتاج يبقى أحدّ وأوضح من كده."; }},
+  customer:{name:"أسلوب جاري في", lens:"الانتباه والجمهور والمحتوى",
+    strong:function(d){ return "إنت عارف عميلك: «" + snippet(d.targetCustomer, 90) + "». دلوقتي روح عيش في المكان اللي انتباهه فيه، واصنع محتوى يومي بيكلم وجعه قبل ما تبيع له أي حاجة."; },
+    weak:function(d){ return "مشكلتك مش المنتج، مشكلتك إنك مش محدد مين اللي هيهتم. «" + snippet(d.targetCustomer, 80) + "» ده وصف واسع. حدد شريحة واحدة صغيرة، واكسب انتباهها الأول، وبعدين وسّع."; }},
+  differentiation:{name:"أسلوب أليكس هورموزي", lens:"قوة العرض والتميز",
+    strong:function(d){ return "تميزك «" + snippet(d.differentiation, 90) + "» نقطة بيع حقيقية. حوّلها لعرض ما يتقاومش: نتيجة واضحة، وسبب يخلي العميل يقول أيوه دلوقتي مش بعدين."; },
+    weak:function(d){ return "عرضك لسه شبه عروض المنافسين في قطاع " + d.sector + ". العميل مش بيشتري «خدمة كويسة»، بيشتري نتيجة أسرع أو أضمن أو أسهل. قوّي التميز قبل ما تزود إعلانات."; }},
+  revenue:{name:"أسلوب روبرت كيوساكي", lens:"التدفق النقدي والأصول",
+    strong:function(d){ return "طريقة ربحك «" + snippet(d.revenueModel, 90) + "» بتقول إن المشروع ممكن يبقى أصل بيحط فلوس في جيبك. راقب الكاش الحقيقي كل شهر، مش المبيعات على الورق بس."; },
+    weak:function(d){ return "اسأل نفسك: المشروع ده هيحط فلوس في جيبك كل شهر ولا هيسحب منها؟ «" + snippet(d.revenueModel, 80) + "» محتاجة أرقام: سعر، تكلفة، وهامش واضح قبل ما تبدأ تصرف."; }},
+  readiness:{name:"أسلوب جينو ويكمان", lens:"نظام التنفيذ والمسؤوليات",
+    strong:function(d){ return "جاهزيتك للتنفيذ نقطة قوة. حط مؤشرات أسبوعية بسيطة واجتماع متابعة قصير، وخلي كل مهمة ليها صاحب واحد مسؤول عنها بالاسم."; },
+    weak:function(d){ return "الفكرة من غير نظام تنفيذ هتفضل فكرة. حدد مين مسؤول عن إيه، وإيه أول خطوة في أول 30 يوم، وبأنهي ميزانية بالظبط. الوضوح ده هو الفرق بين مشروع وحديث قهوة."; }}
+};
+
+function advisorOpinion(dim, d, isStrong){
+  var a = ADVISORS[dim.key];
+  return {name:a.name, lens:a.lens, text:(isStrong ? a.strong(d) : a.weak(d))};
+}
+
+function makeReportCode(){
+  var chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  var code = "";
+  for(var i=0;i<6;i++){ code += chars.charAt(Math.floor(Math.random()*chars.length)); }
+  return "KP-" + code;
+}
+
+function buildWhatsAppMessage(d, result, code){
+  var v = verdictFor(result.overall);
+  var lines = [
+    "السلام عليكم KO Pixel، أنا " + d.senderName + ".",
+    "قيّمت مشروعي على أداة مجلس المستشارين وعايز التقرير الكامل PDF.",
+    "",
+    "كود التقرير: " + code,
+    "اسم المشروع: " + d.projectName,
+    "النتيجة المبدئية: " + result.overall + "/100 — " + v.title,
+    "",
+    "بيانات المشروع:",
+    "الاسم: " + d.senderName,
+    "اسم المشروع: " + d.projectName,
+    "القطاع: " + d.sector,
+    "مرحلة المشروع: " + (STAGE_LABELS[d.stage] || d.stage),
+    "وصف الفكرة: " + d.description,
+    "العميل المستهدف: " + d.targetCustomer,
+    "المشكلة اللي بيحلها: " + d.problem,
+    "التميز عن المنافسين: " + d.differentiation,
+    "طريقة الربح والتسعير: " + d.revenueModel,
+    "الميزانية المتاحة: " + (d.budget || "غير مذكورة"),
+    "الفريق: " + (d.team || "غير مذكور"),
+    "أكبر تحدٍ أو سؤال: " + (d.biggestQuestion || "غير مذكور"),
+    "",
+    "من فضلكم ابعتولي التقرير الكامل PDF: آراء الـ11 مستشار، وتوصيات لجنة التحكيم، وخطة 30/60/90."
+  ];
+  return lines.join("\n");
+}
+
+function readForm(){
+  var d = {};
+  FIELD_IDS.forEach(function(id){
+    var el = document.getElementById(id);
+    d[id] = el ? clean(el.value) : "";
+  });
+  return d;
+}
+
+function validate(d){
+  var firstBad = null;
+  REQUIRED_IDS.forEach(function(id){
+    var el = document.getElementById(id);
+    var ok = clean(d[id]).length >= (id === "description" ? 20 : 2);
+    if(el && el.closest){
+      var field = el.closest(".field");
+      if(field) field.classList.toggle("invalid", !ok);
+    }
+    if(!ok && !firstBad) firstBad = el;
+  });
+  return firstBad;
+}
+
+function renderResult(d, result, code){
+  var v = verdictFor(result.overall);
+  document.getElementById("scoreCircle").style.setProperty("--p", result.overall);
+  document.getElementById("scoreNum").textContent = result.overall;
+  document.getElementById("verdict").textContent = v.title;
+  document.getElementById("verdictWhy").textContent = v.why;
+  document.getElementById("audience").textContent =
+    "مؤشر اهتمام الجمهور المبدئي: " + result.audience + "% — نسبة تقديرية من جمهور افتراضي ممكن يهتم بعرضك بناءً على وضوح العميل والتميز في إجاباتك.";
+  document.getElementById("dims").innerHTML = result.dims.map(function(dim){
+    return '<div class="dim"><span>' + dim.label + '</span><span class="bar"><i style="width:' + dim.value + '%"></i></span><span>' + dim.value + '</span></div>';
+  }).join("");
+  document.getElementById("strongest").textContent = DIM_TEXT[result.strongest.key].strong;
+  document.getElementById("biggestRisk").textContent = DIM_TEXT[result.weakest.key].risk;
+  var opinions = [advisorOpinion(result.strongest, d, true), advisorOpinion(result.weakest, d, false)];
+  document.getElementById("advisors").innerHTML = opinions.map(function(o){
+    return '<article class="advisor"><div class="who">' + o.name + '</div><div class="lens">' + o.lens + '</div><p></p></article>';
+  }).join("");
+  var ps = document.querySelectorAll("#advisors .advisor p");
+  opinions.forEach(function(o, i){ if(ps[i]) ps[i].textContent = o.text; });
+  document.getElementById("reportCode").textContent = code;
+  var msg = buildWhatsAppMessage(d, result, code);
+  document.getElementById("waButton").href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
+  var box = document.getElementById("result");
+  box.style.display = "block";
+  box.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function saveDraft(){
+  try{ localStorage.setItem("ko-pixel-council-draft", JSON.stringify(readForm())); }catch(e){}
+}
+function loadDraft(){
+  try{
+    var raw = localStorage.getItem("ko-pixel-council-draft");
+    if(!raw) return;
+    var d = JSON.parse(raw);
+    FIELD_IDS.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el && d[id]) el.value = d[id];
+    });
+  }catch(e){}
+}
+
+function init(){
+  loadDraft();
+  FIELD_IDS.forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.addEventListener("input", saveDraft);
+  });
+  var form = document.getElementById("projectForm");
+  if(form) form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var d = readForm();
+    var bad = validate(d);
+    if(bad){ bad.focus(); bad.scrollIntoView({behavior:"smooth", block:"center"}); return; }
+    saveDraft();
+    renderResult(d, scoreProject(d), makeReportCode());
+  });
+  var reset = document.getElementById("resetBtn");
+  if(reset) reset.addEventListener("click", function(){
+    FIELD_IDS.forEach(function(id){ var el = document.getElementById(id); if(el) el.value = ""; });
+    try{ localStorage.removeItem("ko-pixel-council-draft"); }catch(e){}
+    document.getElementById("result").style.display = "none";
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+}
+
+if(typeof document !== "undefined" && document.getElementById){
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+}
+</script>
+</body>
+</html>
